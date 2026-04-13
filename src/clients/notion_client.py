@@ -253,7 +253,7 @@ class NotionClient:
                 ]
             },
             "File Link": {
-                "url": file_data.get('web_view_link')
+                "url": file_data.get('web_view_link') or ""
             }
         }
         

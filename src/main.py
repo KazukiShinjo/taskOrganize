@@ -4,6 +4,13 @@ import sys
 import click
 from pathlib import Path
 
+from dotenv import load_dotenv
+from pathlib import Path
+
+# .envのパスを明示
+env_path = Path(__file__).resolve().parent.parent / ".env"
+load_dotenv(dotenv_path=env_path)
+
 from src.config import load_config
 from src.logger import setup_logger, get_logger
 from src.clients.google_drive_client import GoogleDriveClient

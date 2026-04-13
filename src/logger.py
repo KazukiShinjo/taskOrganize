@@ -16,11 +16,11 @@ def setup_logger(verbose: bool = False, log_file: str = None) -> logging.Logger:
     Returns:
         Configured logger instance
     """
-    logger = logging.getLogger("task_organize")
-    logger.handlers.clear()  # Clear any existing handlers
+    root_logger = logging.getLogger()
+    root_logger.handlers.clear()  # Clear any existing handlers
     
     level = logging.DEBUG if verbose else logging.INFO
-    logger.setLevel(level)
+    root_logger.setLevel(level)
     
     # Console handler
     console_handler = logging.StreamHandler(sys.stdout)
@@ -32,16 +32,16 @@ def setup_logger(verbose: bool = False, log_file: str = None) -> logging.Logger:
         datefmt="%Y-%m-%d %H:%M:%S"
     )
     console_handler.setFormatter(formatter)
-    logger.addHandler(console_handler)
+    root_logger.addHandler(console_handler)
     
     # File handler (optional)
     if log_file:
         file_handler = logging.FileHandler(log_file)
         file_handler.setLevel(level)
         file_handler.setFormatter(formatter)
-        logger.addHandler(file_handler)
+        root_logger.addHandler(file_handler)
     
-    return logger
+    return root_logger
 
 
 def get_logger(name: str = "task_organize") -> logging.Logger:
